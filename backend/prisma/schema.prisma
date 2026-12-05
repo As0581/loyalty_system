@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  username      String   @unique
+  passwordHash  String
+  email         String?  @unique
+  phone         String?  // можно тоже убрать, если не используешь
+  role          String   @default("customer")
+  purchaseCount Int      @default(0)
+  bonusBalance  Int      @default(0)
+  createdAt     DateTime @default(now())
+  shops         Shop[]
+  sellerInShops Shop[]   @relation("SellerShops")
+  purchases     Purchase[]
+  bonuses       Bonus[]
+  shopsProgress UserShopProgress[]
+}
+
+model Shop {
+  id           Int      @id @default(autoincrement())
+  name         String
+  address      String
+  phone        String?
+  qrCodeStatic String   @unique
+  partnerId    Int
+  bonusThreshold   Int      @default(3)        // сколько покупок до бонуса
+  bonusRewardText  String   @default("Скидка 100 ₽") // что даётся
+  bonusRewardValue Int      @default(100)
+  partner      User      @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  sellers      User[]   @relation("SellerShops")
+  purchases    Purchase[]
+  createdAt    DateTime @default(now())
+  shopsProgress UserShopProgress[]
+  bonuses Bonus[]
+}
+
+model Purchase {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  shopId      Int
+  amount      Int?
+  bonusAward  Int      @default(0)
+  status      String   @default("pending") // pending, confirmed, cancelled
+  createdAt   DateTime @default(now())
+  confirmedAt DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade) 
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model Bonus {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  shopId      Int
+  value       Int
+  rewardText  String   @default("Бонус")   // ← добавить
+  used        Boolean  @default(false)
+  usedAt      DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+}
+
+model UserShopProgress {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  shopId       Int
+  purchaseCount Int    @default(0)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, shopId])
+}

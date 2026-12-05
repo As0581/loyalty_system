@@ -1,0 +1,307 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+:root {
+    /* Единая цветовая палитра на основе твоего навбара */
+    --bg-main: #0b111a; /* Очень темный сине-черный фон страницы */
+    --bg-nav: #1e293b; /* Цвет навбара (сланец) */
+    --bg-card: #151f2e; /* Фон карточек (чуть светлее основного) */
+
+    --text-main: #f8fafc; /* Белый текст (заголовки) */
+    --text-muted: #94a3b8; /* Серый текст (описания) */
+
+    --accent: #ef4444; /* Оранжево-красный (как кнопка "Выйти") */
+    --accent-hover: #dc2626; /* Цвет при наведении */
+
+    --border: #334155; /* Цвет рамок */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: "Montserrat", sans-serif;
+}
+
+/* --- ЗАГОЛОВКИ --- */
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-top: 0;
+}
+
+/* Исправляем тот самый синий цвет */
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* --- ПОЛЯ ВВОДА --- */
+input,
+select {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 12px 16px;
+    font-family: "Montserrat", sans-serif;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease;
+    width: 100%;
+    margin-bottom: 1rem;
+    font-size: 16px; /* Чтобы не зумило на мобилках */
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+}
+
+/* --- КНОПКИ --- */
+button {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--border);
+}
+
+/* Главные кнопки (например, "Активировать" или "Создать") */
+button.btn-primary {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+}
+button.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Кнопка удаления/выхода (как в навбаре) */
+button.btn-danger {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+}
+button.btn-danger:hover {
+    background-color: var(--accent-hover);
+}
+
+/* --- КАРТОЧКИ (Заведения, Бонусы) --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--bg-nav);
+}
+
+/* --- ФОРМЫ (чтобы не растягивались на весь экран) --- */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+form h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.shops__container {
+    max-width: 800px;
+    margin: 0px auto;
+    padding: 1rem;
+}
+
+.shops__container h1 {
+    text-align: center;
+}
+
+.bonus-activate__form {
+    margin: 0;
+    padding: 0;
+}
+
+.auth__form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth__link {
+    color: #2a5aa1;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--bg-nav);
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border);
+}
+
+.logout__conteiner {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* @media (max-width: 670px) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px 20px;
+    }
+    .menu {
+        margin-top: 10px;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+} */
+/* @media (max-width: 520px) {
+    .menu {
+        flex-direction: column;
+        justify-content: center;
+    }
+} */
+
+/* --- НАВБАР --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 2rem;
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+}
+
+.nav-logo a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* Кнопка бургера (скрыта по умолчанию) */
+.burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Контейнер для ссылок */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: 1rem;
+}
+
+.nav-user button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.nav-user button:hover {
+    background-color: var(--accent-hover);
+}
+
+.logo-pic {
+    max-width: 40px;
+}
+
+/* --- МОБИЛЬНАЯ ВЕРСИЯ (Бургер-меню) --- */
+@media (max-width: 768px) {
+    .burger-btn {
+        display: block; /* Показываем кнопку на мобилках */
+    }
+
+    .nav-links {
+        display: none; /* Прячем меню по умолчанию */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-nav);
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    /* Если меню открыто (добавляется класс .open), показываем его */
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-user {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        gap: 0.5rem;
+    }
+}
