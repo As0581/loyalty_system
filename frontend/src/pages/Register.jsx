@@ -91,6 +91,34 @@ export default function Register({ onAuth }) {
                 onChange={(e) => setEmail(e.target.value)}
             />
             <button type="submit">Зарегистрироваться</button>
+            <p
+                style={{
+                    fontSize: "0.8rem",
+                    color: "var(--text-muted)",
+                    textAlign: "center",
+                    marginTop: "1rem",
+                    lineHeight: "1.4",
+                }}
+            >
+                Нажимая «Зарегистрироваться», вы соглашаетесь с{" "}
+                <a
+                    href="/terms"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: "var(--accent)" }}
+                >
+                    Пользовательским соглашением
+                </a>{" "}
+                и{" "}
+                <a
+                    href="/privacy"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: "var(--accent)" }}
+                >
+                    Политикой конфиденциальности
+                </a>
+            </p>
             <p>
                 Уже есть аккаунт?{" "}
                 <Link

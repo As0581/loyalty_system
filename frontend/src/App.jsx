@@ -15,6 +15,9 @@ import RoleBasedRoute from "./components/RoleBasedRoute"
 import ShopPage from "./pages/ShopPage"
 import OpenInBrowser from "./components/OpenInBrowser"
 import AddToHomeScreen from "./components/AddToHomeScreen"
+import Privacy from "./pages/Privacy"
+import Terms from "./pages/Terms"
+import Footer from "./components/Footer"
 
 function App() {
     const [token, setToken] = useState(localStorage.getItem("token"))
@@ -57,86 +60,104 @@ function App() {
 
     return (
         <BrowserRouter>
-            <AddToHomeScreen />
-            {isAuth && <Navbar user={user} onLogout={handleLogout} />}
-            <Routes>
-                <Route path="/login" element={<Login onAuth={handleAuth} />} />
-                <Route
-                    path="/register"
-                    element={<Register onAuth={handleAuth} />}
-                />
+            <div
+                style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    minHeight: "100vh",
+                }}
+            >
+                <AddToHomeScreen />
+                {isAuth && <Navbar user={user} onLogout={handleLogout} />}
+                <main style={{ flex: 1 }}>
+                    <Routes>
+                        <Route
+                            path="/login"
+                            element={<Login onAuth={handleAuth} />}
+                        />
+                        <Route
+                            path="/register"
+                            element={<Register onAuth={handleAuth} />}
+                        />
 
-                {/* Главная (Бонусы) - только для покупателей */}
-                <Route
-                    path="/"
-                    element={
-                        <RoleBasedRoute allowedRoles={["customer"]}>
-                            <Bonuses />
-                        </RoleBasedRoute>
-                    }
-                />
+                        {/* Главная (Бонусы) - только для покупателей */}
+                        <Route
+                            path="/"
+                            element={
+                                <RoleBasedRoute allowedRoles={["customer"]}>
+                                    <Bonuses />
+                                </RoleBasedRoute>
+                            }
+                        />
 
-                {/* Бонусы - только для покупателей */}
-                <Route
-                    path="/bonuses"
-                    element={
-                        <RoleBasedRoute allowedRoles={["customer"]}>
-                            <Bonuses />
-                        </RoleBasedRoute>
-                    }
-                />
+                        {/* Бонусы - только для покупателей */}
+                        <Route
+                            path="/bonuses"
+                            element={
+                                <RoleBasedRoute allowedRoles={["customer"]}>
+                                    <Bonuses />
+                                </RoleBasedRoute>
+                            }
+                        />
 
-                {/* Профиль - доступен всем авторизованным */}
-                <Route
-                    path="/profile"
-                    element={
-                        <PrivateRoute>
-                            <Profile onUpdateUser={handleUpdateUser} />
-                        </PrivateRoute>
-                    }
-                />
+                        {/* Профиль - доступен всем авторизованным */}
+                        <Route
+                            path="/profile"
+                            element={
+                                <PrivateRoute>
+                                    <Profile onUpdateUser={handleUpdateUser} />
+                                </PrivateRoute>
+                            }
+                        />
 
-                {/* Продавец */}
-                <Route
-                    path="/seller"
-                    element={
-                        <RoleBasedRoute allowedRoles={["seller"]}>
-                            <SellerDashboard />
-                        </RoleBasedRoute>
-                    }
-                />
+                        {/* Продавец */}
+                        <Route
+                            path="/seller"
+                            element={
+                                <RoleBasedRoute allowedRoles={["seller"]}>
+                                    <SellerDashboard />
+                                </RoleBasedRoute>
+                            }
+                        />
 
-                {/* Партнёр / Админ */}
-                <Route
-                    path="/partner/shops"
-                    element={
-                        <RoleBasedRoute allowedRoles={["partner", "admin"]}>
-                            <PartnerShops />
-                        </RoleBasedRoute>
-                    }
-                />
+                        {/* Партнёр / Админ */}
+                        <Route
+                            path="/partner/shops"
+                            element={
+                                <RoleBasedRoute
+                                    allowedRoles={["partner", "admin"]}
+                                >
+                                    <PartnerShops />
+                                </RoleBasedRoute>
+                            }
+                        />
 
-                {/* Карта заведений - только для покупателей (по твоей просьбе) */}
-                <Route
-                    path="/shops"
-                    element={
-                        <RoleBasedRoute allowedRoles={["customer"]}>
-                            <Shops />
-                        </RoleBasedRoute>
-                    }
-                />
+                        {/* Карта заведений - только для покупателей (по твоей просьбе) */}
+                        <Route
+                            path="/shops"
+                            element={
+                                <RoleBasedRoute allowedRoles={["customer"]}>
+                                    <Shops />
+                                </RoleBasedRoute>
+                            }
+                        />
 
-                {/* Публичная страница магазина (для QR-кодов) */}
-                <Route path="/shop/:id" element={<ShopPage />} />
-                <Route
-                    path="/admin"
-                    element={
-                        <RoleBasedRoute allowedRoles={["admin"]}>
-                            <AdminPanel />
-                        </RoleBasedRoute>
-                    }
-                />
-            </Routes>
+                        {/* Публичная страница магазина (для QR-кодов) */}
+                        <Route path="/shop/:id" element={<ShopPage />} />
+                        <Route
+                            path="/admin"
+                            element={
+                                <RoleBasedRoute allowedRoles={["admin"]}>
+                                    <AdminPanel />
+                                </RoleBasedRoute>
+                            }
+                        />
+                        <Route path="/privacy" element={<Privacy />} />
+                        <Route path="/terms" element={<Terms />} />
+                    </Routes>
+                </main>
+                <Footer />
+            </div>
         </BrowserRouter>
     )
 }
