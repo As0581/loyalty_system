@@ -1,7 +1,7 @@
 import axios from "axios"
 
 const api = axios.create({
-    baseURL: "https://khbfv8hf-3000.eun1.devtunnels.ms/api", // URL твоего бэкенда (может быть изменён позже)
+    baseURL: "/api", // URL твоего бэкенда (может быть изменён позже)
 })
 // const api = axios.create({
 //     baseURL: "http://localhost:3000/api",

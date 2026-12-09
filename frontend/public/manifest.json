@@ -1,6 +1,6 @@
 {
-    "name": "LOYALTY",
-    "short_name": "LOYALTY",
+    "name": "BONUS",
+    "short_name": "BONUS",
     "description": "Система бонусов и скидок для заведений",
     "start_url": "/",
     "display": "standalone",

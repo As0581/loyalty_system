@@ -6,8 +6,8 @@ export default defineConfig({
     plugins: [react()],
     server: {
         proxy: {
-            "/api": "https://khbfv8hf-3000.eun1.devtunnels.ms/",
-            // "/api": "http://localhost:3000",
+            // "/api": "https://khbfv8hf-3000.eun1.devtunnels.ms/",
+            "/api": "http://localhost:3000",
         },
     },
 })
