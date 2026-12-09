@@ -266,4 +266,29 @@ router.delete("/:shopId/sellers/:sellerId", authenticate, async (req, res) => {
     res.json({ message: "Продавец отвязан" })
 })
 
+// DELETE /api/shops/:id — удалить магазин (только владелец или админ)
+router.delete("/:id", authenticate, async (req, res, next) => {
+    const shopId = parseInt(req.params.id)
+    try {
+        const shop = await prisma.shop.findUnique({ where: { id: shopId } })
+        if (!shop) return res.status(404).json({ error: "Магазин не найден" })
+
+        // Проверка прав: админ или владелец магазина
+        if (req.userRole !== "admin" && shop.partnerId !== req.userId) {
+            return res
+                .status(403)
+                .json({ error: "Нет прав на удаление этого магазина" })
+        }
+
+        await prisma.shop.delete({ where: { id: shopId } })
+        res.json({ message: "Магазин успешно удален" })
+    } catch (err) {
+        console.error("Ошибка при удалении магазина:", err)
+        // Если в базе не настроен каскад, выдаст ошибку связей
+        res.status(500).json({
+            error: "Ошибка при удалении. Возможно, есть связанные покупки.",
+        })
+    }
+})
+
 export default router

@@ -117,6 +117,22 @@ export default function PartnerShops() {
         }
     }
 
+    const handleDelete = async (shopId, shopName) => {
+        // Окно подтверждения
+        const confirmDelete = window.confirm(
+            `Вы уверены, что хотите удалить магазин "${shopName}"? Все его бонусы и история покупок будут стёрты навсегда.`,
+        )
+        if (!confirmDelete) return
+
+        try {
+            await api.delete(`/shops/${shopId}`)
+            // Обновляем список магазинов, убирая удаленный
+            setShops(shops.filter((s) => s.id !== shopId))
+        } catch (err) {
+            alert(err.response?.data?.error || "Ошибка при удалении")
+        }
+    }
+
     // Показать/скрыть QR
     const handleShowQr = async (shopId) => {
         if (showQrShopId === shopId) {
@@ -189,17 +205,33 @@ export default function PartnerShops() {
                             </div>
 
                             <div style={{ marginTop: "0.5rem" }}>
-                                <button onClick={() => handleEdit(shop)}>
-                                    Редактировать
-                                </button>
-                                <button
-                                    onClick={() => handleShowQr(shop.id)}
-                                    style={{ marginLeft: "0.5rem" }}
-                                >
-                                    {showQrShopId === shop.id
-                                        ? "Скрыть QR"
-                                        : "Показать QR"}
-                                </button>
+                                <div style={{ marginTop: "0.5rem" }}>
+                                    <button onClick={() => handleEdit(shop)}>
+                                        Редактировать
+                                    </button>
+                                    <button
+                                        onClick={() => handleShowQr(shop.id)}
+                                        style={{ marginLeft: "0.5rem" }}
+                                    >
+                                        {showQrShopId === shop.id
+                                            ? "Скрыть QR"
+                                            : "Показать QR"}
+                                    </button>
+                                    {/* Новая кнопка удаления */}
+                                    <button
+                                        onClick={() =>
+                                            handleDelete(shop.id, shop.name)
+                                        }
+                                        style={{
+                                            marginLeft: "0.5rem",
+                                            backgroundColor: "var(--accent)",
+                                            color: "white",
+                                            border: "none",
+                                        }}
+                                    >
+                                        Удалить
+                                    </button>
+                                </div>
                             </div>
 
                             {showQrShopId === shop.id && qrImage && (
