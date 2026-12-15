@@ -14,7 +14,10 @@ router.post("/", authenticate, async (req, res) => {
     const shop = await prisma.shop.findUnique({ where: { id: shopIdInt } })
     if (!shop) return res.status(404).json({ error: "Магазин не найден" })
 
-    const existingPending = await prisma.purchase.findFirst({
+    const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000)
+
+    // Находим все pending-покупки этого пользователя в этом магазине
+    const existingPending = await prisma.purchase.findMany({
         where: {
             userId: req.userId,
             shopId: shopIdInt,
@@ -22,9 +25,25 @@ router.post("/", authenticate, async (req, res) => {
         },
     })
 
-    if (existingPending) {
+    // Если есть свежая (моложе 10 минут) — блокируем создание новой
+    const freshPending = existingPending.find(
+        (p) => p.createdAt > tenMinutesAgo,
+    )
+    if (freshPending) {
         return res.status(400).json({
-            error: "У вас уже есть активный запрос в этом магазине. Дождитесь подтверждения.",
+            error: "У вас уже есть активный запрос в этом магазине. Дождитесь подтверждения или подождите 10 минут.",
+        })
+    }
+
+    // Старые pending (старше 10 минут) автоматически отменяем
+    const oldPendingIds = existingPending
+        .filter((p) => p.createdAt <= tenMinutesAgo)
+        .map((p) => p.id)
+
+    if (oldPendingIds.length > 0) {
+        await prisma.purchase.updateMany({
+            where: { id: { in: oldPendingIds } },
+            data: { status: "cancelled" },
         })
     }
 
