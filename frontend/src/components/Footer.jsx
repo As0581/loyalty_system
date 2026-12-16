@@ -10,7 +10,6 @@ export default function Footer() {
             <p>
                 © {new Date().getFullYear()} Сервис «Бонус». Все права защищены.
             </p>
-            <p>ИП Загиров Аслан Русланович</p>
         </footer>
     )
 }
