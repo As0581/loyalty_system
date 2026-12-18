@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
+import BackButton from "../components/BackButton"
 import api from "../services/api"
 
 export default function ShopPage() {
@@ -8,6 +9,8 @@ export default function ShopPage() {
     const [shop, setShop] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
+    const token = localStorage.getItem("token")
+    const fallback = token ? "/bonuses" : "/login"
 
     useEffect(() => {
         const loadShop = async () => {
@@ -47,6 +50,7 @@ export default function ShopPage() {
         <div
             style={{ maxWidth: "600px", margin: "2rem auto", padding: "1rem" }}
         >
+            <BackButton fallback={fallback} />
             <h1>{shop.name}</h1>
             <p>
                 <strong>Адрес:</strong> {shop.address}

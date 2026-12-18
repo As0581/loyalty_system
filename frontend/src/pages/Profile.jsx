@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import BackButton from "../components/BackButton"
 import api from "../services/api"
 
 export default function Profile({ onUpdateUser }) {
@@ -41,6 +42,7 @@ export default function Profile({ onUpdateUser }) {
         <div
             style={{ maxWidth: "600px", margin: "2rem auto", padding: "1rem" }}
         >
+            <BackButton fallback="/bonuses" />
             <h1>Мой профиль</h1>
 
             <div className="card" style={{ marginTop: "2rem" }}>

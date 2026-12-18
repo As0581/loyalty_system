@@ -287,6 +287,25 @@ label {
     flex-wrap: wrap;
 }
 
+/* --- КНОПКА НАЗАД --- */
+.back-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    background-color: var(--bg-card);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 .footer-links a {
     color: var(--text-main);
     text-decoration: none;
