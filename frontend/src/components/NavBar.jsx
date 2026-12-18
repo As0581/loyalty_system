@@ -37,9 +37,9 @@ export default function Navbar({ user, onLogout }) {
                         <Link to="/bonuses" onClick={closeMenu}>
                             Бонусы
                         </Link>
-                        <Link to="/shops" onClick={closeMenu}>
+                        {/* <Link to="/shops" onClick={closeMenu}>
                             Заведения города
-                        </Link>
+                        </Link> */}
                     </>
                 )}
 

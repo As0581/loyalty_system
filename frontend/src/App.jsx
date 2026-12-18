@@ -136,7 +136,7 @@ function App() {
                         <Route
                             path="/shops"
                             element={
-                                <RoleBasedRoute allowedRoles={["customer"]}>
+                                <RoleBasedRoute allowedRoles={["admin"]}>
                                     <Shops />
                                 </RoleBasedRoute>
                             }
