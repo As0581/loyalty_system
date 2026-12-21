@@ -57,15 +57,6 @@ app.get("/api/me", authenticate, (req, res) => {
     res.json({ userId: req.userId, role: req.userRole })
 })
 
-app.get("/api/whoami", (req, res) => {
-    res.json({
-        ip: req.ip,
-        ips: req.ips,
-        xForwardedFor: req.headers["x-forwarded-for"] || null,
-        xRealIp: req.headers["x-real-ip"] || null,
-    })
-})
-
 // bot.start(async (ctx) => {
 //     await ctx.reply("Привет! Бот работает. Жди полную версию.")
 // })
