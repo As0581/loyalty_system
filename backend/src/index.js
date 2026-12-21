@@ -17,6 +17,7 @@ import userRoutes from "./api/routes/user.js"
 import purchaseRoutes from "./api/routes/purchase.js"
 import bonusRoutes from "./api/routes/bonus.js"
 import adminRoutes from "./api/routes/admin.js"
+// import { apiLimiter } from "./middleware/rateLimiter.js"
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -27,6 +28,7 @@ const prisma = new PrismaClient({ adapter })
 const redis = new Redis(process.env.REDIS_URL)
 const bot = new Telegraf(process.env.BOT_TOKEN)
 const app = express()
+app.set("trust proxy", 1)
 
 app.use(json())
 
@@ -49,6 +51,7 @@ app.use("/api/users", userRoutes)
 app.use("/api/purchases", purchaseRoutes)
 app.use("/api/bonuses", bonusRoutes)
 app.use("/api/admin", adminRoutes)
+// app.use("/api", apiLimiter)
 
 app.get("/api/me", authenticate, (req, res) => {
     res.json({ userId: req.userId, role: req.userRole })

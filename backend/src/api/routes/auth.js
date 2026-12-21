@@ -2,12 +2,12 @@ import express from "express"
 import bcrypt from "bcrypt"
 import { generateToken } from "../../lib/auth.js"
 import prisma from "../../lib/prisma.js"
-// import { loginLimiter, registerLimiter } from "../../middleware/rateLimiter.js"
+import { loginLimiter, registerLimiter } from "../../middleware/rateLimiter.js"
 
 const router = express.Router()
 
 // POST /api/auth/register
-router.post("/register", async (req, res, next) => {
+router.post("/register", registerLimiter, async (req, res, next) => {
     try {
         const { username, password, email } = req.body // Убрали name
 
@@ -67,7 +67,7 @@ router.post("/register", async (req, res, next) => {
 })
 
 // POST /api/auth/login
-router.post("/login", async (req, res, next) => {
+router.post("/login", loginLimiter, async (req, res, next) => {
     try {
         const { username, password } = req.body
 
