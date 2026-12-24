@@ -99,7 +99,7 @@ export default function Bonuses() {
 
             {/* Прогресс по магазинам */}
             <section style={{ marginBottom: "2rem" }}>
-                <h2>Прогресс по заведениям</h2>
+                <h2>Прогресс</h2>
                 {progressList.length === 0 && (
                     <p>Вы ещё не совершали покупок ни в одном заведении.</p>
                 )}
