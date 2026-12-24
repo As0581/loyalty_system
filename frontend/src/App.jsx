@@ -17,6 +17,7 @@ import OpenInBrowser from "./components/OpenInBrowser"
 import AddToHomeScreen from "./components/AddToHomeScreen"
 import Privacy from "./pages/Privacy"
 import Terms from "./pages/Terms"
+import Offer from "./pages/Offer"
 import Footer from "./components/Footer"
 
 function App() {
@@ -154,6 +155,7 @@ function App() {
                         />
                         <Route path="/privacy" element={<Privacy />} />
                         <Route path="/terms" element={<Terms />} />
+                        <Route path="/offer" element={<Offer />} />
                     </Routes>
                 </main>
                 <Footer />

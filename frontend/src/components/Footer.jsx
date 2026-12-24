@@ -6,6 +6,7 @@ export default function Footer() {
             <div className="footer-links">
                 <Link to="/privacy">Политика конфиденциальности</Link>
                 <Link to="/terms">Пользовательское соглашение</Link>
+                <Link to="/offer">Публичная оферта</Link>
             </div>
             <p>
                 © {new Date().getFullYear()} Сервис «Бонус». Все права защищены.
