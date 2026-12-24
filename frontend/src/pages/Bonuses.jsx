@@ -141,7 +141,7 @@ export default function Bonuses() {
                                 style={{
                                     width: `${(p.purchased / p.threshold) * 100}%`,
                                     height: "100%",
-                                    backgroundColor: "#4caf50",
+                                    backgroundColor: "#ef4444",
                                     transition: "width 0.3s",
                                 }}
                             />
